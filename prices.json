@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:28:48.857Z",
+  "updatedAt": "2026-12-07T23:29:29.421Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -106,6 +106,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202409/0909/edaf438af0dbb52c3c1cd5dcb0b4701d1753e02180259a5d.png",
       "base": 3999,
       "price": 3999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP9000-CUSA07408_00-GODOFWARDDE00000": {
+      "name": "God of War Digital Deluxe Edition",
+      "image": "https://image.api.playstation.com/cdn/UP9000/CUSA07408_00/9ba4tsh7Dmtm0JwezRFbvNJ9HAYV0NG4.png",
+      "base": 2699,
+      "price": 2699,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

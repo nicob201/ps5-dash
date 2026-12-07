@@ -13,20 +13,22 @@ Decisions made:
 - **GitHub API**: accepts browser calls (CORS `*` with PUT and `Authorization`), so the web app can write to the repo directly.
 - **Node 24+** runs `.ts` files directly (type stripping is stable since v24.12). The checker needs no build step.
 - **Risk 1:** GitHub pauses scheduled workflows in a public repo after 60 days with no activity.
-- **Risk 2 (unverified):** whether the PS Store blocks GitHub Actions IPs. Phase 0 checks this.
+- **Risk 2 (cleared 2026-12-07):** the PS Store does not block GitHub Actions IPs. In the Phase 0 spike, an `ubuntu-latest` runner with Node 24 `fetch` got a 200 with the prices.
 - **Region:** US store (`en-us`), prices in USD, because the PSN account is from the US. It is one constant.
 
 ## Architecture
 ```
-[React web on GitHub Pages] --(token)--> commit data/watchlist.json on branch `data`
-                                                  │ (push triggers)
-[GitHub Actions: every 3 h + on push to `data`] ──┘
+[React web on GitHub Pages] --(token)--> commit watchlist.json on branch `data`
+                               --(token)--> POST workflow_dispatch of check.yml
+                                                  │
+[GitHub Actions: every 3 h + workflow_dispatch] ──┘
    read watchlist → fetch each PS Store page → parse price
    → new discount: Telegram sendMessage
-   → commit data/prices.json on branch `data`
+   → commit prices.json on branch `data`
 [Web] reads watchlist.json + prices.json from the GitHub API (?ref=data)
 ```
-- **Separate `data` branch.** Automated commits stay out of the code history, and `main` only gets code through PRs.
+- **Separate `data` branch.** It is an orphan branch that holds only `watchlist.json` and `prices.json`, at its root. Automated commits stay out of the code history, and `main` only gets code through PRs.
+- **Why not trigger on push to `data`:** a push runs only the workflows found in the pushed commit, and the orphan `data` branch has none. The web app calls `workflow_dispatch` instead.
 - **Two files, one writer each.** Only the web app writes `watchlist.json` and only the Action writes `prices.json`, so the two never conflict.
 - **The workflow uses `concurrency`**, so two checks never run at the same time.
 
@@ -58,7 +60,7 @@ ps5-dash/
 1. `git init`, a public `ps5-dash` repo on GitHub, and a `data` branch with an empty `watchlist.json`.
 2. Telegram: create the bot with @BotFather (it gives the token), send it `/start`, and get the `chat_id` via `getUpdates`.
 3. Add repo secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
-4. Create a fine-grained token with access to `ps5-dash` only and the Contents: read/write permission.
+4. Create a fine-grained token with access to `ps5-dash` only and two permissions: Contents: read/write and Actions: read/write (for `workflow_dispatch`).
 
 **Phase 2: checker, test-first.**
 - `parseProduct`:
@@ -74,15 +76,15 @@ ps5-dash/
   - Unverified: that a push to a non-default branch counts as activity. If it does not, the fallback is re-enabling the workflow from the Actions tab.
 
 **Phase 3: `check.yml` workflow.**
-- Triggers: `schedule` (every 3 h), `push` to `data` (path `watchlist.json`), and `workflow_dispatch`.
-- Steps: `actions/setup-node` (Node 24), checkout of `data`, then `node checker/check.ts`.
+- Triggers: `schedule` (every 3 h) and `workflow_dispatch` (the web app sends it after each save).
+- Steps: `actions/setup-node` (Node 24), checkout of `main` (the code) and of `data` (into a subfolder), then `node checker/check.ts`.
 - Then it commits with `GITHUB_TOKEN` (`permissions: contents: write`). A commit made with that token does not trigger the workflow again, so there is no loop.
 
 **Phase 4: web app.** A single screen:
 - A token field, stored in `localStorage`, with a button to clear it.
 - An input for a PS Store link. It checks that the link is `/product/<ID>` and extracts the ID. For a `/concept/` link, it asks for the specific edition.
 - The list shows cover, name, price, discount %, end date, link, and a remove button.
-- Saving does a PUT of `watchlist.json` with its `sha`. On a 409 it reloads and retries once. That push triggers the check, and within about a minute the new game shows its name and price.
+- Saving does a PUT of `watchlist.json` with its `sha`. On a 409 it reloads and retries once. Then it does a POST to `workflow_dispatch` of `check.yml` on `main`, and within about a minute the new game shows its name and price.
 - `pages.yml` builds with Vite (`base: '/ps5-dash/'`) and deploys.
 - Confirm the Pages action versions in the docs during implementation.
 

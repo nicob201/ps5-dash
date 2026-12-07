@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:23:51.439Z",
+  "updatedAt": "2026-12-07T23:24:15.137Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -16,6 +16,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202212/2115/l09n20gk0yPS1tkuovvbSu6T.png",
       "base": 3999,
       "price": 3999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP9000-PPSA19249_00-LAUFEY0000000000": {
+      "name": "God of War Laufey™",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1800/e1e187126032636435888915f17e26c3645661746a38362d.png",
+      "base": 6999,
+      "price": 6999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:49:24.502Z",
+  "updatedAt": "2026-12-07T23:51:02.682Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -290,6 +290,16 @@
       "psPlus": false,
       "endTime": null,
       "notified": null
+    },
+    "UP9000-PPSA01289_00-DIGITALDELUXE001": {
+      "name": "Sackboy: A Big Adventure Digital Deluxe Edition PS4 & PS5",
+      "image": "https://image.api.playstation.com/vulcan/img/rnd/202010/2912/22iZlOcD9QSCuGoq6Mt1mkel.png",
+      "base": 6999,
+      "price": 2939,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": 1797926340000,
+      "notified": "2939:1797926340000"
     }
   }
 }

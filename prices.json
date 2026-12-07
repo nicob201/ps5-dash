@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:37:00.589Z",
+  "updatedAt": "2026-12-07T23:38:05.060Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -216,6 +216,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202501/2815/df37826fe46f3e622a6132b50e5f3d7e260bd1594dff35c2.png",
       "base": 0,
       "price": 0,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP9000-PPSA01411_00-MARVELSSMMORALES": {
+      "name": "Marvel's Spider-Man: Miles Morales PS4 & PS5",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202008/1020/T45iRN1bhiWcJUzST6UFGBvO.png",
+      "base": 4999,
+      "price": 4999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

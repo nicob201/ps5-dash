@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:35:12.992Z",
+  "updatedAt": "2026-12-07T23:36:12.273Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -196,6 +196,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202410/3011/3fa54aeff5be80830260f688d3b58bef16aff72c93dd2cfd.png",
       "base": 3999,
       "price": 3999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP6312-PPSA22327_00-0629872585919347": {
+      "name": "Forza Horizon 5 Standard Edition",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202501/2717/42b3ee6b1b2094212231b0b0a82824f687fc5c4dc9bde31c.png",
+      "base": 5999,
+      "price": 5999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

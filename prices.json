@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:24:15.137Z",
+  "updatedAt": "2026-12-07T23:24:44.277Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -24,6 +24,16 @@
     "UP9000-PPSA19249_00-LAUFEY0000000000": {
       "name": "God of War Laufey™",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202609/1800/e1e187126032636435888915f17e26c3645661746a38362d.png",
+      "base": 6999,
+      "price": 6999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP9000-PPSA26344_00-GHOST2CE00000000": {
+      "name": "Ghost of Yōtei™ Complete Edition",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202607/2723/890df32c227f619c5bd80e9f34ba2be53d0fea4b1615adee.png",
       "base": 6999,
       "price": 6999,
       "currency": "USD",

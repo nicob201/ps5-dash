@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:40:08.213Z",
+  "updatedAt": "2026-12-07T23:41:26.377Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -246,6 +246,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202509/1611/9bf897e6f6919114415523ed1adbcd354e38f94af715ba31.png",
       "base": 2999,
       "price": 2999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP9000-PPSA10662_00-THELASTOFUSPART2": {
+      "name": "The Last of Us™ Part II Remastered",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202312/0117/315718bce7eed62e3cf3fb02d61b81ff1782d6b6cf850fa4.png",
+      "base": 4999,
+      "price": 4999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:38:05.060Z",
+  "updatedAt": "2026-12-07T23:38:58.099Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -226,6 +226,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202008/1020/T45iRN1bhiWcJUzST6UFGBvO.png",
       "base": 4999,
       "price": 4999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP1477-PPSA02571_00-ALANWAKE20000000": {
+      "name": "Alan Wake 2",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202305/2420/c3daf3037feb797d9e71b81618e3b5ff3ff1f9609db5a4a2.png",
+      "base": 5999,
+      "price": 5999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

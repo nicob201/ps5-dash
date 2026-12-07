@@ -42,7 +42,7 @@ Decisions made:
 ps5-dash/
   checker/psstore.ts        # parseProduct(html, id): pure function, no network
   checker/psstore.test.ts   # node:test with a trimmed real fixture
-  checker/fixtures/*.json   # JSON taken from real pages (with/without discount, PS Plus)
+  checker/fixtures/*.html   # real pages trimmed to their JSON blocks; the PS Plus one is synthetic
   checker/check.ts          # orchestrates: read watchlist, fetch, parse, Telegram, write prices.json
   web/index.html, web/src/{main.tsx, App.tsx, github.ts}
   .github/workflows/check.yml   # cron + push to data + manual
@@ -66,12 +66,14 @@ ps5-dash/
 - `parseProduct`:
   - Takes the `Price` objects from the `GameCTA` entries whose SKU starts with the product ID.
   - Uses the lowest `discountedValue`, and sets `psPlus` when that price carries `PS_PLUS`.
+  - Skips prices that are free with a subscription (`isFree` and `isTiedToSubscription`): the PS Plus Game Catalog entry has `discountedValue: 0` and is access, not a discount.
+  - Unverified: the shape of a real PS Plus discount. None was live on 2026-12-07, so its fixture is synthetic. Replace it with a real page during the next PS Plus sale.
   - Throws a clear error when the expected JSON is missing. That means Sony changed the page, and it is never ignored silently.
 - `check.ts`:
   - Validates each ID with a regex before building the URL.
   - Waits 1 s between requests.
   - Collects errors, saves whatever succeeded, and exits 1 if anything failed. GitHub emails you when a scheduled workflow fails.
-- Telegram message, plain text: `🔥 <name>: US$39.99 (was US$79.99, -50%) until 21/12 [PS Plus] <link>`.
+- Telegram message, plain text: `🔥 <name>: US$39.99 (was US$79.99, -50%) until 21/12 [PS Plus] <link>`. The date is in Pacific time, because sales end at midnight PT.
 - **Against the 60-day pause:** if `updatedAt` is older than 30 days, rewrite `prices.json` even when nothing changed.
   - Unverified: that a push to a non-default branch counts as activity. If it does not, the fallback is re-enabling the workflow from the Actions tab.
 

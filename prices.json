@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:27:42.398Z",
+  "updatedAt": "2026-12-07T23:28:20.752Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -86,6 +86,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202506/2509/ec1eec85d9130210701491db769cb9874cc09f6512ebca20.png",
       "base": 6999,
       "price": 6999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP6312-PPSA28038_00-0375433414453693": {
+      "name": "Halo: Campaign Evolved",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202510/1321/a0d52445fcb5d96d66a361b6759d1b8b959c4644cea70714.png",
+      "base": 4999,
+      "price": 4999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

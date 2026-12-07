@@ -1,0 +1,49 @@
+name: check
+
+on:
+  schedule:
+    - cron: "17 */3 * * *" # off the hour: GitHub delays or drops scheduled runs at :00 under load
+  workflow_dispatch: # sent by the web app after each save
+
+concurrency:
+  group: check
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # watchlist.json and prices.json live on the orphan `data` branch; check.ts reads them from ./data
+      - uses: actions/checkout@v7
+        with:
+          ref: data
+          path: data
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Check prices
+        id: check
+        run: node checker/check.ts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      # check.ts saves whatever succeeded before exiting 1, so commit after a failed check too.
+      - name: Commit prices.json
+        if: ${{ !cancelled() && steps.check.outcome != 'skipped' }}
+        working-directory: data
+        run: |
+          git add prices.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update prices"
+          # The web app may have pushed watchlist.json meanwhile. Each file has one writer, so the rebase never conflicts.
+          git pull --rebase origin data
+          git push origin HEAD:data

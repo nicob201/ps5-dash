@@ -45,7 +45,7 @@ ps5-dash/
   checker/fixtures/*.html   # real pages trimmed to their JSON blocks; the PS Plus one is synthetic
   checker/check.ts          # orchestrates: read watchlist, fetch, parse, Telegram, write prices.json
   web/index.html, web/src/{main.tsx, App.tsx, github.ts}
-  .github/workflows/check.yml   # cron + push to data + manual
+  .github/workflows/check.yml   # cron every 3 h + workflow_dispatch
   .github/workflows/pages.yml   # Vite build → GitHub Pages
   package.json, tsconfig.json, vite.config.ts, README.md, LICENSE (MIT)
 ```

@@ -1,11 +1,21 @@
 {
-  "updatedAt": "2026-12-07T23:23:24.262Z",
+  "updatedAt": "2026-12-07T23:23:51.439Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/9f51f0ccdb65bd29c36a0907a738c2902a712f03e2fd6470.png",
       "base": 7999,
       "price": 7999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP4139-PPSA09193_00-CITIESSKYLINESNA": {
+      "name": "Cities: Skylines - Remastered",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202212/2115/l09n20gk0yPS1tkuovvbSu6T.png",
+      "base": 3999,
+      "price": 3999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

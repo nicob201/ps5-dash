@@ -1,4 +1,15 @@
 {
-  "updatedAt": "2026-12-07T22:11:26.935Z",
-  "games": {}
+  "updatedAt": "2026-12-07T22:45:05.722Z",
+  "games": {
+    "EP1833-PPSA02391_00-DUNEAWAKENING000": {
+      "name": "Dune: Awakening",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202611/2714/c75827d5b6ee44fb6b69393f0603212126b642703cedd104.png",
+      "base": 4999,
+      "price": 4999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    }
+  }
 }

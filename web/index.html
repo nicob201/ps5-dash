@@ -3,26 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#060a1c" />
     <title>PS5 deals</title>
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" />
     <style>
       :root {
-        --shell: #edf0f4; /* the console's matte white */
-        --panel: #ffffff;
-        --line: #dde2ea;
-        --ink: #1a2233;
-        --slate: #5e6880;
-        --blue: #1f5bd8;
-        --red: #d3243b;
-        --gold: #8a6400;
-        color-scheme: light;
+        --night: #060a1c; /* the PS5 home screen's deep navy */
+        --tile: #0e1532;
+        --line: #1f2a55;
+        --ink: #eef2ff;
+        --mist: #8f9abd;
+        --blue: #0070d1; /* PlayStation blue */
+        --sky: #5aa7ff;
+        --plus: #f5c518; /* PS Plus gold */
+        --alert: #ff7081;
+        color-scheme: dark;
         font-family: Archivo, system-ui, sans-serif;
         line-height: 1.45;
         color: var(--ink);
-        background: var(--shell);
+        /* The console's blue light, falling from above. */
+        background:
+          radial-gradient(56rem 26rem at 50% -9rem, #1a47a3 0%, #0d2257 38%, transparent 72%) no-repeat,
+          var(--night);
       }
       body {
         margin: 0;
@@ -32,9 +37,11 @@
         margin: 0 auto;
         padding: 3rem 1.25rem 4rem;
       }
+      /* PS5 focus: a white ring with a blue glow, like a selected tile. */
       :focus-visible {
-        outline: 3px solid var(--blue);
+        outline: 2px solid #fff;
         outline-offset: 2px;
+        box-shadow: 0 0 1.1rem 0.3rem rgb(90 167 255 / 0.55);
       }
       .sr-only {
         position: absolute;
@@ -54,9 +61,9 @@
       h1 {
         margin: 0;
         font-size: clamp(2.5rem, 11vw, 4.25rem);
-        font-weight: 800;
+        font-weight: 300;
         font-stretch: 125%;
-        letter-spacing: -0.03em;
+        letter-spacing: -0.02em;
         line-height: 0.95;
       }
       header .meta {
@@ -65,12 +72,12 @@
       }
       .meta {
         margin: 0;
-        color: var(--slate);
+        color: var(--mist);
         font-size: 0.9rem;
       }
       a {
         color: inherit;
-        text-decoration-color: var(--line);
+        text-decoration-color: #3a4a85;
         text-underline-offset: 0.2em;
       }
       a:hover {
@@ -88,36 +95,42 @@
       .bar input {
         flex: 1;
         min-width: 0;
-        padding: 0.7rem 0.9rem;
-        border: 1px solid #c3cad6;
-        border-radius: 8px;
-        background: var(--panel);
+        padding: 0.7rem 1.1rem;
+        border: 1px solid #2c3a70;
+        border-radius: 999px;
+        background: #0a1129;
         color: var(--ink);
       }
+      .bar input::placeholder {
+        color: var(--mist);
+      }
       .bar button {
-        padding: 0.7rem 1.1rem;
+        padding: 0.7rem 1.4rem;
         border: 0;
-        border-radius: 8px;
+        border-radius: 999px;
         background: var(--blue);
         color: #fff;
         font-weight: 650;
         cursor: pointer;
       }
+      .bar button:hover:enabled {
+        background: #1a82e0;
+      }
       button:disabled {
-        opacity: 0.55;
+        opacity: 0.5;
         cursor: default;
       }
       .quiet {
         padding: 0;
         border: 0;
         background: none;
-        color: var(--blue);
+        color: var(--sky);
         font-size: 0.9rem;
         cursor: pointer;
       }
       .token p {
         margin: 0 0 0.75rem;
-        color: var(--slate);
+        color: var(--mist);
         max-width: 34rem;
       }
 
@@ -126,11 +139,12 @@
       .empty {
         margin: 1rem 0 0;
       }
-      .status {
-        color: var(--slate);
+      .status,
+      .empty {
+        color: var(--mist);
       }
       .error {
-        color: var(--red);
+        color: var(--alert);
         font-weight: 600;
       }
 
@@ -138,8 +152,9 @@
         list-style: none;
         margin: 1.75rem 0 0;
         padding: 0 1.25rem;
-        background: var(--panel);
-        border-radius: 14px;
+        background: var(--tile);
+        border: 1px solid var(--line);
+        border-radius: 16px;
       }
       .game {
         display: grid;
@@ -155,9 +170,9 @@
       .game .cover {
         width: 4.5rem;
         height: 4.5rem;
-        border-radius: 8px;
+        border-radius: 10px;
         object-fit: cover;
-        background: var(--shell);
+        background: var(--line);
       }
       .deal img,
       .deal .cover {
@@ -175,7 +190,7 @@
       h2 {
         margin: 0;
         font-size: 1.05rem;
-        font-weight: 650;
+        font-weight: 600;
         line-height: 1.25;
       }
       .price {
@@ -185,17 +200,17 @@
         align-items: baseline;
         margin: 0;
         font-variant-numeric: tabular-nums;
-        color: var(--slate);
+        color: var(--mist);
       }
       .deal .price strong {
-        color: var(--red);
+        color: var(--ink);
         font-size: 1.15rem;
       }
       .price s {
         font-size: 0.9rem;
       }
       .plus {
-        color: var(--gold);
+        color: var(--plus);
         font-weight: 650;
         font-size: 0.85rem;
       }
@@ -203,14 +218,18 @@
         display: flex;
         gap: 1rem;
       }
+      /* The one loud thing: the discount glows like the console's light. */
       .off {
         margin: 0;
-        color: var(--red);
+        color: #fff;
         font-size: clamp(2.6rem, 9vw, 3.75rem);
         font-weight: 800;
         font-stretch: 62%;
         line-height: 0.9;
         font-variant-numeric: tabular-nums;
+        text-shadow:
+          0 0 0.3rem rgb(90 167 255 / 0.6),
+          0 0 1.4rem rgb(0 112 209 / 0.9);
       }
 
       @media (max-width: 30rem) {

@@ -85,7 +85,8 @@
       }
 
       input,
-      button {
+      button,
+      select {
         font: inherit;
       }
       .bar {
@@ -148,6 +149,32 @@
         font-weight: 600;
       }
 
+      .sort {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+        margin: 1.75rem 0 0;
+        color: var(--mist);
+        font-size: 0.9rem;
+      }
+      .sort select {
+        padding: 0.4rem 0.9rem;
+        border: 1px solid #2c3a70;
+        border-radius: 999px;
+        background: #0a1129;
+        color: var(--ink);
+      }
+      .pager {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        align-items: baseline;
+        margin-top: 1.25rem;
+        color: var(--mist);
+        font-size: 0.9rem;
+        font-variant-numeric: tabular-nums;
+      }
+
       .games {
         list-style: none;
         margin: 1.75rem 0 0;
@@ -155,6 +182,9 @@
         background: var(--tile);
         border: 1px solid var(--line);
         border-radius: 16px;
+      }
+      .sort + .games {
+        margin-top: 0.9rem;
       }
       .game {
         display: grid;
@@ -230,6 +260,31 @@
         text-shadow:
           0 0 0.3rem rgb(90 167 255 / 0.6),
           0 0 1.4rem rgb(0 112 209 / 0.9);
+      }
+
+      /* Wide screens: two columns of tiles, like the console's game grid. */
+      @media (min-width: 60rem) {
+        main {
+          max-width: 68rem;
+        }
+        .bar {
+          max-width: 44rem;
+        }
+        .games {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+          padding: 0;
+          background: none;
+          border: 0;
+        }
+        .game,
+        .game + .game {
+          padding: 1rem 1.25rem;
+          border: 1px solid var(--line);
+          border-radius: 16px;
+          background: var(--tile);
+        }
       }
 
       @media (max-width: 30rem) {

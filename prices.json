@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:32:56.571Z",
+  "updatedAt": "2026-12-07T23:33:44.927Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -166,6 +166,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202512/0503/b5b7891f03868a059f2753a843548f3bffdb4d340749c651.png",
       "base": 3999,
       "price": 3999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP0700-CUSA03388_00-DARKSOULS3000000": {
+      "name": "DARK SOULS™ III",
+      "image": "https://image.api.playstation.com/cdn/UP0700/CUSA03388_00/v8JlD8KcQUtTqaLBmpFnj1ESRR5zMkLk.png",
+      "base": 5999,
+      "price": 5999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

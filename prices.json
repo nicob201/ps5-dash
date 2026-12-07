@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:33:44.927Z",
+  "updatedAt": "2026-12-07T23:34:27.038Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -176,6 +176,16 @@
       "image": "https://image.api.playstation.com/cdn/UP0700/CUSA03388_00/v8JlD8KcQUtTqaLBmpFnj1ESRR5zMkLk.png",
       "base": 5999,
       "price": 5999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP0001-PPSA20396_00-GAME000000000000": {
+      "name": "Assassin’s Creed Shadows",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202412/2018/6d3fddf363563ef352c729c8f5077056ab342fd0a9daae9b.png",
+      "base": 6999,
+      "price": 6999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

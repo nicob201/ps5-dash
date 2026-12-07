@@ -10,6 +10,7 @@ type Deps = { fetchPage: (id: string) => Promise<string>; send: (text: string) =
 // GitHub pauses scheduled workflows after 60 days without repo activity.
 const KEEPALIVE_MS = 30 * 24 * 60 * 60 * 1000;
 const DATA_DIR = "data";
+const WEB_URL = "https://nicob201.github.io/ps5-dash/";
 
 export function readWatchlist(list: unknown): { ids: string[]; errors: string[] } {
   if (!Array.isArray(list)) throw new Error("watchlist.json must be a list");
@@ -26,9 +27,10 @@ export function readWatchlist(list: unknown): { ids: string[]; errors: string[] 
 export function formatMessage(id: string, p: Product): string {
   const off = percentOff(p.price, p.base);
   const until = p.endTime === null ? null : `until ${argentinaTime(p.endTime)}`;
-  return [`🔥 ${p.name}: ${usd(p.price)} (was ${usd(p.base)}, -${off}%)`, until, p.psPlus ? "[PS Plus]" : null, STORE_URL + id]
+  const deal = [`🔥 ${p.name}: ${usd(p.price)} (was ${usd(p.base)}, -${off}%)`, until, p.psPlus ? "[PS Plus]" : null, STORE_URL + id]
     .filter(Boolean)
     .join(" ");
+  return `${deal}\nAdd or remove games: ${WEB_URL}`;
 }
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));

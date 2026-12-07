@@ -74,7 +74,7 @@ ps5-dash/
   - Validates each ID with a regex before building the URL.
   - Waits 1 s between requests.
   - Collects errors, saves whatever succeeded, and exits 1 if anything failed. GitHub emails you when a scheduled workflow fails.
-- Telegram message, plain text: `🔥 <name>: US$39.99 (was US$79.99, -50%) until 22/12 04:59 [PS Plus] <link>`. Dates and times are shown in UTC-3 (Argentina) as `dd/mm HH:mm`.
+- Telegram message, plain text: `🔥 <name>: US$39.99 (was US$79.99, -50%) until 22/12 04:59 [PS Plus] <link>`, then a second line `Add or remove games: https://nicob201.github.io/ps5-dash/`. Dates and times are shown in UTC-3 (Argentina) as `dd/mm HH:mm`.
 - **Against the 60-day pause:** if `updatedAt` is older than 30 days, rewrite `prices.json` even when nothing changed.
   - Unverified: that a push to a non-default branch counts as activity. If it does not, the fallback is re-enabling the workflow from the Actions tab.
 

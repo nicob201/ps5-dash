@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:38:58.099Z",
+  "updatedAt": "2026-12-07T23:40:08.213Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -236,6 +236,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202305/2420/c3daf3037feb797d9e71b81618e3b5ff3ff1f9609db5a4a2.png",
       "base": 5999,
       "price": 5999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP3535-PPSA19384_00-0193253412239288": {
+      "name": "Metro Awakening",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202509/1611/9bf897e6f6919114415523ed1adbcd354e38f94af715ba31.png",
+      "base": 2999,
+      "price": 2999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

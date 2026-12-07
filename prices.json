@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T22:45:05.722Z",
+  "updatedAt": "2026-12-07T22:46:21.371Z",
   "games": {
     "EP1833-PPSA02391_00-DUNEAWAKENING000": {
       "name": "Dune: Awakening",
@@ -10,6 +10,16 @@
       "psPlus": false,
       "endTime": null,
       "notified": null
+    },
+    "UP9000-PPSA03016_00-MSM2DDE000000000": {
+      "name": "Marvel’s Spider-Man 2 Digital Deluxe Edition",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202306/1301/bf9002aa05ee78610179d978eb5f1cb877cfd81828507f33.png",
+      "base": 7999,
+      "price": 3999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": 1797926340000,
+      "notified": "3999:1797926340000"
     }
   }
 }

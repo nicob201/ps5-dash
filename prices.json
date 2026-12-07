@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:26:24.291Z",
+  "updatedAt": "2026-12-07T23:26:59.600Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -66,6 +66,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202401/0301/30aac0dabbd3e8a390d7b5a75bc558e7f593e09765034080.png",
       "base": 2999,
       "price": 2999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP0102-PPSA02530_00-PRAGMATA00000000": {
+      "name": "PRAGMATA",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202511/2605/3d57b6ae9b22a4982f0272ef1c716ebbfee59b7ea1fe60af.png",
+      "base": 5999,
+      "price": 5999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

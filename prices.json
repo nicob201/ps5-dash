@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:29:29.421Z",
+  "updatedAt": "2026-12-07T23:30:10.499Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -116,6 +116,16 @@
       "image": "https://image.api.playstation.com/cdn/UP9000/CUSA07408_00/9ba4tsh7Dmtm0JwezRFbvNJ9HAYV0NG4.png",
       "base": 2699,
       "price": 2699,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP9000-CUSA07408_00-00000000GODOFWAR": {
+      "name": "God of War",
+      "image": "https://image.api.playstation.com/vulcan/img/rnd/202011/1021/X3WIAh63yKhRRiMohLoJMeQu.png",
+      "base": 1999,
+      "price": 1999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

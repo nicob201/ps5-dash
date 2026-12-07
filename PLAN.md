@@ -73,7 +73,7 @@ ps5-dash/
   - Validates each ID with a regex before building the URL.
   - Waits 1 s between requests.
   - Collects errors, saves whatever succeeded, and exits 1 if anything failed. GitHub emails you when a scheduled workflow fails.
-- Telegram message, plain text: `🔥 <name>: US$39.99 (was US$79.99, -50%) until 21/12 [PS Plus] <link>`. The date is in Pacific time, because sales end at midnight PT.
+- Telegram message, plain text: `🔥 <name>: US$39.99 (was US$79.99, -50%) until 22/12 04:59 [PS Plus] <link>`. Dates and times are shown in UTC-3 (Argentina) as `dd/mm HH:mm`.
 - **Against the 60-day pause:** if `updatedAt` is older than 30 days, rewrite `prices.json` even when nothing changed.
   - Unverified: that a push to a non-default branch counts as activity. If it does not, the fallback is re-enabling the workflow from the Actions tab.
 
@@ -85,7 +85,7 @@ ps5-dash/
 **Phase 4: web app.** A single screen:
 - A token field, stored in `localStorage`, with a button to clear it.
 - An input for a PS Store link. It checks that the link is `/product/<ID>` and extracts the ID. For a `/concept/` link, it asks for the specific edition.
-- The list shows cover, name, price, discount %, end date, link, and a remove button.
+- The list shows cover, name, price, discount %, end date, link, and a remove button. Dates and times are shown in UTC-3 (Argentina) as `dd/mm HH:mm`; the JSON files keep ISO/UTC.
 - Saving does a PUT of `watchlist.json` with its `sha`. On a 409 it reloads and retries once. Then it does a POST to `workflow_dispatch` of `check.yml` on `main`, and within about a minute the new game shows its name and price.
 - `pages.yml` builds with Vite (`base: '/ps5-dash/'`) and deploys.
 - Confirm the Pages action versions in the docs during implementation.

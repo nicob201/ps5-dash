@@ -27,11 +27,15 @@ export function readWatchlist(list: unknown): { ids: string[]; errors: string[] 
 
 const usd = (cents: number) => `US$${(cents / 100).toFixed(2)}`;
 
+// "dd/mm HH:mm" in UTC-3 (Argentina, no DST): the owner reads every date in that zone.
+function argentinaTime(ms: number): string {
+  const iso = new Date(ms - 3 * 60 * 60 * 1000).toISOString();
+  return `${iso.slice(8, 10)}/${iso.slice(5, 7)} ${iso.slice(11, 16)}`;
+}
+
 export function formatMessage(id: string, p: Product): string {
   const off = Math.round((1 - p.price / p.base) * 100);
-  // Sales end at midnight Pacific, so the date is shown in that zone.
-  const until = p.endTime === null ? null
-    : `until ${new Date(p.endTime).toLocaleDateString("en-GB", { timeZone: "America/Los_Angeles", day: "2-digit", month: "2-digit" })}`;
+  const until = p.endTime === null ? null : `until ${argentinaTime(p.endTime)}`;
   return [`🔥 ${p.name}: ${usd(p.price)} (was ${usd(p.base)}, -${off}%)`, until, p.psPlus ? "[PS Plus]" : null, STORE_URL + id]
     .filter(Boolean)
     .join(" ");

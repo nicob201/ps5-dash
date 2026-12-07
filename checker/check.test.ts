@@ -10,7 +10,7 @@ const BASE = "UP9000-PPSA03016_00-MARVELSPIDERMAN2"; // full price: 6999
 const MISSING = "UP9000-PPSA99999_00-NOTONTHESTORE000";
 const DELUXE_OFFER = "3999:1797926340000";
 const DELUXE_MESSAGE =
-  "🔥 Marvel’s Spider-Man 2 Digital Deluxe Edition: US$39.99 (was US$79.99, -50%) until 21/12 " +
+  "🔥 Marvel’s Spider-Man 2 Digital Deluxe Edition: US$39.99 (was US$79.99, -50%) until 22/12 04:59 " +
   "https://store.playstation.com/en-us/product/UP9000-PPSA03016_00-MSM2DDE000000000";
 const NOW = new Date("2026-12-07T12:00:00.000Z");
 const EMPTY: Prices = { updatedAt: "1970-01-01T00:00:00.000Z", games: {} };
@@ -50,7 +50,7 @@ test("readWatchlist throws when the watchlist is not a list", () => {
   assert.throws(() => readWatchlist({ id: DELUXE }), /list/);
 });
 
-test("formatMessage shows prices, discount, end date in PT and link", () => {
+test("formatMessage shows prices, discount, end date and time in UTC-3 and link", () => {
   const product = { name: "Marvel’s Spider-Man 2 Digital Deluxe Edition", image: null, base: 7999, price: 3999, currency: "USD", psPlus: false, endTime: 1797926340000 };
   assert.equal(formatMessage(DELUXE, product), DELUXE_MESSAGE);
 });

@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-12-07T23:23:06.179Z",
+  "updatedAt": "2026-12-07T23:23:24.262Z",
   "games": {
-    "UP9000-PPSA03016_00-MSM2DDE000000000": {
-      "name": "Marvel’s Spider-Man 2 Digital Deluxe Edition",
-      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202306/1301/bf9002aa05ee78610179d978eb5f1cb877cfd81828507f33.png",
+    "EP1004-PPSA01547_00-GTAVISTANDARD001": {
+      "name": "Grand Theft Auto VI",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/9f51f0ccdb65bd29c36a0907a738c2902a712f03e2fd6470.png",
       "base": 7999,
-      "price": 3999,
+      "price": 7999,
       "currency": "USD",
       "psPlus": false,
-      "endTime": 1797926340000,
-      "notified": "3999:1797926340000"
+      "endTime": null,
+      "notified": null
     }
   }
 }

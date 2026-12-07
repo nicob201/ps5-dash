@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:31:26.950Z",
+  "updatedAt": "2026-12-07T23:32:05.009Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -150,6 +150,16 @@
       "psPlus": false,
       "endTime": null,
       "notified": null
+    },
+    "UP0700-PPSA18189_00-PACMANWORLD2RPAC": {
+      "name": "PAC-MAN WORLD 2 Re-PAC PS4 & PS5",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202507/2217/4737c008b338b6d052f6f702bd895bbeebf52f4a39416837.png",
+      "base": 2999,
+      "price": 1499,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": 1797321540000,
+      "notified": "1499:1797321540000"
     }
   }
 }

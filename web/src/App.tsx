@@ -1,10 +1,12 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Prices } from "../../checker/check.ts";
-import { argentinaTime, percentOff, usd } from "../../checker/format.ts";
+import { argentinaTime, usd } from "../../checker/format.ts";
 import { parseStoreLink, STORE_URL } from "../../checker/psstore.ts";
 import { loadPrices, loadWatchlist, runCheck, saveWatchlist, waitForPrice, type Entry, type Watchlist } from "./github.ts";
+import { PAGE_SIZE, pageOf, parseSort, sortRows, SORTS, type Sort } from "./list.ts";
 
 const TOKEN_KEY = "ps5-dash-token";
+const SORT_KEY = "ps5-dash-sort";
 const CHECK_RUNS = "https://github.com/nicob201/ps5-dash/actions/workflows/check.yml";
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -17,6 +19,9 @@ export function App() {
   const [link, setLink] = useState("");
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [sort, setSort] = useState(() => parseSort(localStorage.getItem(SORT_KEY)));
+  const [page, setPage] = useState(0);
+  const listTop = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let current = true; // a slower load for the previous token must not overwrite this one
@@ -77,14 +82,21 @@ export function App() {
     }
     const entry: Entry = { id, addedAt: new Date().toISOString() };
     void run("Saving…", async () => {
-      setWatchlist(await saveWatchlist(token, watchlist, (list) => (list.some((x) => x.id === id) ? list : [...list, entry]), `Add ${id}`));
+      const saved = await saveWatchlist(token, watchlist, (list) => (list.some((x) => x.id === id) ? list : [...list, entry]), `Add ${id}`);
+      setWatchlist(saved);
       setLink("");
       await runCheck(token);
       setStatus("Checking the price. It takes about a minute.");
       // The check commits prices.json when it finishes; wait for it up to 3 minutes.
-      if (!(await waitForPrice(token, id, setPrices))) {
-        setError("The game was added, but it has no price after 3 minutes. Open “see the price checks” in its row to find out why.");
-      }
+      let latest = prices;
+      const priced = await waitForPrice(token, id, (p) => {
+        latest = p;
+        setPrices(p);
+      });
+      if (!priced) setError("The game was added, but it has no price after 3 minutes. Open “see the price checks” in its row to find out why.");
+      // Show the page where the new game landed.
+      const at = sortRows(saved.entries, latest?.games ?? {}, sort).findIndex((r) => r.entry.id === id);
+      setPage(Math.floor(at / PAGE_SIZE));
     });
   }
 
@@ -95,15 +107,19 @@ export function App() {
     });
   }
 
-  // Deepest discounts first, then everything else newest first.
-  const rows = [...(watchlist?.entries ?? [])]
-    .reverse()
-    .map((entry) => {
-      const game = prices?.games[entry.id];
-      return { entry, game, off: game && game.price < game.base ? percentOff(game.price, game.base) : 0 };
-    })
-    .sort((a, b) => b.off - a.off);
+  function changeSort(value: Sort) {
+    localStorage.setItem(SORT_KEY, value);
+    setSort(value);
+    setPage(0);
+  }
 
+  function turnPage(to: number) {
+    setPage(to);
+    listTop.current?.scrollIntoView({ block: "start" });
+  }
+
+  const rows = sortRows(watchlist?.entries ?? [], prices?.games ?? {}, sort);
+  const shown = pageOf(rows, page);
   const busy = status !== null;
 
   return (
@@ -165,9 +181,22 @@ export function App() {
 
       {watchlist && rows.length === 0 && <p className="empty">No games yet.{token && " Paste a PS Store link above to start watching one."}</p>}
 
+      {rows.length > 1 && (
+        <div className="sort" ref={listTop}>
+          <label htmlFor="sort">Sort by</label>
+          <select id="sort" value={sort} onChange={(e) => changeSort(parseSort(e.target.value))} disabled={busy}>
+            {Object.entries(SORTS).map(([value, name]) => (
+              <option key={value} value={value}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
       {rows.length > 0 && (
         <ul className="games">
-          {rows.map(({ entry, game, off }) => (
+          {shown.items.map(({ entry, game, off }) => (
             <li key={entry.id} className={off > 0 ? "game deal" : "game"}>
               {game?.image ? <img src={thumb(game.image)} alt="" width="96" height="96" loading="lazy" /> : <div className="cover" />}
               <div className="info">
@@ -203,6 +232,20 @@ export function App() {
             </li>
           ))}
         </ul>
+      )}
+
+      {shown.pages > 1 && (
+        <nav className="pager" aria-label="Pages">
+          <button type="button" className="quiet" onClick={() => turnPage(shown.page - 1)} disabled={shown.page === 0}>
+            Previous
+          </button>
+          <span aria-live="polite">
+            Page {shown.page + 1} of {shown.pages}
+          </span>
+          <button type="button" className="quiet" onClick={() => turnPage(shown.page + 1)} disabled={shown.page === shown.pages - 1}>
+            Next
+          </button>
+        </nav>
       )}
     </main>
   );

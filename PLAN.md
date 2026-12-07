@@ -14,6 +14,7 @@ Decisions made:
 - **Node 24+** runs `.ts` files directly (type stripping is stable since v24.12). The checker needs no build step.
 - **Risk 1:** GitHub pauses scheduled workflows in a public repo after 60 days with no activity.
 - **Risk 2 (cleared 2026-12-07):** the PS Store does not block GitHub Actions IPs. In the Phase 0 spike, an `ubuntu-latest` runner with Node 24 `fetch` got a 200 with the prices.
+- **GitHub API limits (2026-12-07):** 60 requests per hour per IP without a token, 5,000 per hour with the token. A page load makes 2. Only the read-only mode can run out, after many loads from one IP. Hosting the page elsewhere (Vercel, Cloudflare) would not change this, because the limit applies to the browser's calls to the API. If the page is ever shared, the read-only mode can read from `raw.githubusercontent.com` instead (CORS `*`, 5-minute cache; it has its own unpublished limits).
 - **Region:** US store (`en-us`), prices in USD, because the PSN account is from the US. It is one constant.
 
 ## Architecture
@@ -45,7 +46,7 @@ ps5-dash/
   checker/psstore.test.ts   # node:test with a trimmed real fixture
   checker/fixtures/*.html   # real pages trimmed to their JSON blocks; the PS Plus one is synthetic
   checker/check.ts          # orchestrates: read watchlist, fetch, parse, Telegram, write prices.json
-  web/index.html, web/src/{main.tsx, App.tsx, github.ts, github.test.ts}
+  web/index.html, web/src/{main.tsx, App.tsx, github.ts, github.test.ts, list.ts, list.test.ts}
   .github/workflows/check.yml   # cron every 3 h + workflow_dispatch
   .github/workflows/pages.yml   # Vite build → GitHub Pages
   package.json, tsconfig.json, vite.config.ts, README.md, LICENSE (MIT)
@@ -90,6 +91,25 @@ ps5-dash/
 - Saving does a PUT of `watchlist.json` with its `sha`. On a 409 it reloads and retries once. After adding a game it does a POST to `workflow_dispatch` of `check.yml` on `main`, and within about a minute the new game shows its name and price. Removing a game needs no check: the next scheduled run drops it from `prices.json`.
 - `pages.yml` builds with Vite (`base: '/ps5-dash/'`) and deploys.
 - Confirm the Pages action versions in the docs during implementation.
+
+**Phase 5: sort, pages and two columns.** With 40 or more games, the list must stay easy to scan.
+- **Sort:** a select above the list. Each option has one fixed direction:
+  - Biggest discount: the default, as before.
+  - Lowest price.
+  - Recently added: by `addedAt`.
+  - Name (A–Z): case-insensitive, numbers in natural order.
+
+  When sorting by discount or price, games with no price yet go last. Ties go newest first. The choice is kept in `localStorage`. An unknown saved value falls back to Biggest discount.
+- **Pages:**
+  - 12 games per page on every screen, which makes 6 rows of 2 on desktop.
+  - Below the list: Previous, "Page 1 of 4", Next. They appear only with more than 12 games.
+  - Changing the sort goes back to page 1. Turning a page scrolls to the top of the list.
+  - After adding a game, the list shows the page where the game lands.
+  - A page past the end shows the last page. This happens after removing the only game on the last page.
+- **Two columns** from 60rem wide: the page widens and each game becomes a tile. Phones keep one column. This is CSS only.
+- **Code:**
+  - Sorting and paging are pure functions in `web/src/list.ts` (`sortRows`, `pageOf`, `parseSort`), tested in `web/src/list.test.ts`.
+  - Nothing here adds GitHub API calls.
 
 ## Verification
 - Local: `npx tsc --noEmit`, `node --test checker/*.test.ts` and `npx vite build`. All three must pass.

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:34:27.038Z",
+  "updatedAt": "2026-12-07T23:35:12.992Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -186,6 +186,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202412/2018/6d3fddf363563ef352c729c8f5077056ab342fd0a9daae9b.png",
       "base": 6999,
       "price": 6999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "EP4295-PPSA14455_00-EOAPS500000000EU": {
+      "name": "Empire of the Ants",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202410/3011/3fa54aeff5be80830260f688d3b58bef16aff72c93dd2cfd.png",
+      "base": 3999,
+      "price": 3999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

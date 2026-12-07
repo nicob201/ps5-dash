@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:24:44.277Z",
+  "updatedAt": "2026-12-07T23:25:12.211Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -36,6 +36,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202607/2723/890df32c227f619c5bd80e9f34ba2be53d0fea4b1615adee.png",
       "base": 6999,
       "price": 6999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP4162-PPSA25286_00-0527386153670087": {
+      "name": "Crimson Desert Enhanced Deluxe Edition",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202608/2008/e0ff8f938e62f95d86d4e991cf0340a1d85b07d2bed848b1.png",
+      "base": 7999,
+      "price": 7999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

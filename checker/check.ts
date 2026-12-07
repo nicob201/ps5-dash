@@ -1,14 +1,12 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
-import { parseProduct, type Product } from "./psstore.ts";
+import { argentinaTime, percentOff, usd } from "./format.ts";
+import { parseProduct, PRODUCT_ID, STORE_URL, type Product } from "./psstore.ts";
 
 export type Game = Product & { notified: string | null };
 export type Prices = { updatedAt: string; games: Record<string, Game> };
 type Deps = { fetchPage: (id: string) => Promise<string>; send: (text: string) => Promise<void>; now: Date };
 
-// PS Store product id, e.g. UP9000-PPSA03016_00-MSM2DDE000000000. It goes into a URL, so nothing else passes.
-const PRODUCT_ID = /^[A-Z]{2}\d{4}-[A-Z]{4}\d{5}_\d{2}-[A-Z0-9]{16}$/;
-const STORE_URL = "https://store.playstation.com/en-us/product/";
 // GitHub pauses scheduled workflows after 60 days without repo activity.
 const KEEPALIVE_MS = 30 * 24 * 60 * 60 * 1000;
 const DATA_DIR = "data";
@@ -25,16 +23,8 @@ export function readWatchlist(list: unknown): { ids: string[]; errors: string[] 
   return { ids: [...ids], errors };
 }
 
-const usd = (cents: number) => `US$${(cents / 100).toFixed(2)}`;
-
-// "dd/mm HH:mm" in UTC-3 (Argentina, no DST): the owner reads every date in that zone.
-function argentinaTime(ms: number): string {
-  const iso = new Date(ms - 3 * 60 * 60 * 1000).toISOString();
-  return `${iso.slice(8, 10)}/${iso.slice(5, 7)} ${iso.slice(11, 16)}`;
-}
-
 export function formatMessage(id: string, p: Product): string {
-  const off = Math.round((1 - p.price / p.base) * 100);
+  const off = percentOff(p.price, p.base);
   const until = p.endTime === null ? null : `until ${argentinaTime(p.endTime)}`;
   return [`🔥 ${p.name}: ${usd(p.price)} (was ${usd(p.base)}, -${off}%)`, until, p.psPlus ? "[PS Plus]" : null, STORE_URL + id]
     .filter(Boolean)

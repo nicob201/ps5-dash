@@ -40,11 +40,12 @@ Decisions made:
 ## Repo layout
 ```
 ps5-dash/
-  checker/psstore.ts        # parseProduct(html, id): pure function, no network
+  checker/psstore.ts        # parseProduct(html, id) and parseStoreLink(link): pure, no network, also used by the web
+  checker/format.ts         # prices and UTC-3 dates, shared by the Telegram message and the web
   checker/psstore.test.ts   # node:test with a trimmed real fixture
   checker/fixtures/*.html   # real pages trimmed to their JSON blocks; the PS Plus one is synthetic
   checker/check.ts          # orchestrates: read watchlist, fetch, parse, Telegram, write prices.json
-  web/index.html, web/src/{main.tsx, App.tsx, github.ts}
+  web/index.html, web/src/{main.tsx, App.tsx, github.ts, github.test.ts}
   .github/workflows/check.yml   # cron every 3 h + workflow_dispatch
   .github/workflows/pages.yml   # Vite build → GitHub Pages
   package.json, tsconfig.json, vite.config.ts, README.md, LICENSE (MIT)
@@ -86,7 +87,7 @@ ps5-dash/
 - A token field, stored in `localStorage`, with a button to clear it.
 - An input for a PS Store link. It checks that the link is `/product/<ID>` and extracts the ID. For a `/concept/` link, it asks for the specific edition.
 - The list shows cover, name, price, discount %, end date, link, and a remove button. Dates and times are shown in UTC-3 (Argentina) as `dd/mm HH:mm`; the JSON files keep ISO/UTC.
-- Saving does a PUT of `watchlist.json` with its `sha`. On a 409 it reloads and retries once. Then it does a POST to `workflow_dispatch` of `check.yml` on `main`, and within about a minute the new game shows its name and price.
+- Saving does a PUT of `watchlist.json` with its `sha`. On a 409 it reloads and retries once. After adding a game it does a POST to `workflow_dispatch` of `check.yml` on `main`, and within about a minute the new game shows its name and price. Removing a game needs no check: the next scheduled run drops it from `prices.json`.
 - `pages.yml` builds with Vite (`base: '/ps5-dash/'`) and deploys.
 - Confirm the Pages action versions in the docs during implementation.
 

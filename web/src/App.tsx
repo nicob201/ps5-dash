@@ -2,13 +2,12 @@ import { useEffect, useState, type FormEvent } from "react";
 import type { Prices } from "../../checker/check.ts";
 import { argentinaTime, percentOff, usd } from "../../checker/format.ts";
 import { parseStoreLink, STORE_URL } from "../../checker/psstore.ts";
-import { loadPrices, loadWatchlist, runCheck, saveWatchlist, type Entry, type Watchlist } from "./github.ts";
+import { loadPrices, loadWatchlist, runCheck, saveWatchlist, waitForPrice, type Entry, type Watchlist } from "./github.ts";
 
 const TOKEN_KEY = "ps5-dash-token";
 const CHECK_RUNS = "https://github.com/nicob201/ps5-dash/actions/workflows/check.yml";
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const thumb = (url: string) => (url.includes("?") ? url : `${url}?w=192`); // the PS image CDN resizes on request
 
 export function App() {
@@ -20,12 +19,19 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let current = true; // a slower load for the previous token must not overwrite this one
     Promise.all([loadWatchlist(token), loadPrices(token)])
       .then(([w, p]) => {
+        if (!current) return;
         setWatchlist(w);
         setPrices(p);
       })
-      .catch((e) => setError(message(e)));
+      .catch((e) => {
+        if (current) setError(message(e));
+      });
+    return () => {
+      current = false;
+    };
   }, [token]);
 
   async function run(label: string, action: () => Promise<void>) {
@@ -45,11 +51,13 @@ export function App() {
     const value = String(new FormData(e.currentTarget).get("token") ?? "").trim();
     if (!value) return;
     localStorage.setItem(TOKEN_KEY, value);
+    setError(null);
     setToken(value);
   }
 
   function forgetToken() {
     localStorage.removeItem(TOKEN_KEY);
+    setError(null);
     setToken(null);
   }
 
@@ -74,11 +82,8 @@ export function App() {
       await runCheck(token);
       setStatus("Checking the price. It takes about a minute.");
       // The check commits prices.json when it finishes; wait for it up to 3 minutes.
-      for (let i = 0; i < 18; i++) {
-        await sleep(10_000);
-        const latest = await loadPrices(token);
-        setPrices(latest);
-        if (latest.games[id]) return;
+      if (!(await waitForPrice(token, id, setPrices))) {
+        setError("The game was added, but it has no price after 3 minutes. Open “see the price checks” in its row to find out why.");
       }
     });
   }

@@ -5,7 +5,7 @@ import { parseProduct, PRODUCT_ID, STORE_URL, type Product } from "./psstore.ts"
 
 export type Game = Product & { notified: string | null };
 export type Prices = { updatedAt: string; games: Record<string, Game> };
-type Deps = { fetchPage: (id: string) => Promise<string>; send: (text: string) => Promise<void>; now: Date };
+type Deps = { fetchPage: (id: string) => Promise<string>; send: (text: string, previewUrl: string) => Promise<void>; now: Date };
 
 // GitHub pauses scheduled workflows after 60 days without repo activity.
 const KEEPALIVE_MS = 30 * 24 * 60 * 60 * 1000;
@@ -54,7 +54,7 @@ export async function checkAll(ids: string[], previous: Prices, deps: Deps): Pro
     let notified = offer;
     if (offer && offer !== old?.notified) {
       try {
-        await deps.send(formatMessage(id, product));
+        await deps.send(formatMessage(id, product), STORE_URL + id);
       } catch (e) {
         errors.push(`${id}: Telegram: ${message(e)}`);
         notified = old?.notified ?? null; // retried on the next run
@@ -89,12 +89,13 @@ async function main() {
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) throw new Error("TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set");
 
-  const send = async (text: string) => {
+  // The message also links the web app: pin the preview to the game's store page.
+  const send = async (text: string, previewUrl: string) => {
     // The URL holds the token: never put it in an error message.
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ chat_id: chatId, text }),
+      body: JSON.stringify({ chat_id: chatId, text, link_preview_options: { url: previewUrl } }),
       signal: AbortSignal.timeout(30_000),
     });
     if (!res.ok) throw new Error(`sendMessage HTTP ${res.status}`);

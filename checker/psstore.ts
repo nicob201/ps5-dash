@@ -8,6 +8,22 @@ export type Product = {
   endTime: number | null; // ms since epoch
 };
 
+// PS Store product id, e.g. UP9000-PPSA03016_00-MSM2DDE000000000. It goes into a URL, so nothing else passes.
+export const PRODUCT_ID = /^[A-Z]{2}\d{4}-[A-Z]{4}\d{5}_\d{2}-[A-Z0-9]{16}$/;
+export const STORE_URL = "https://store.playstation.com/en-us/product/";
+
+/** The product id in a link like https://store.playstation.com/en-us/product/<id>. */
+export function parseStoreLink(link: string): string {
+  const url = URL.parse(link.trim());
+  const match = url?.hostname === "store.playstation.com" ? /^(?:\/[a-z]{2}-[a-z]{2})?\/(product|concept)\/([^/]+)\/?$/.exec(url.pathname) : null;
+  if (match?.[1] === "concept") {
+    throw new Error("That link covers every edition of the game. Open the edition you want and paste its link.");
+  }
+  const id = match?.[2];
+  if (!id || !PRODUCT_ID.test(id)) throw new Error(`Paste a PS Store product link, like ${STORE_URL}UP9000-PPSA03016_00-MSM2DDE000000000`);
+  return id;
+}
+
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
 const isCents = (v: unknown): v is number => Number.isSafeInteger(v) && (v as number) >= 0;

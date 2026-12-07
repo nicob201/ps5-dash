@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseProduct } from "./psstore.ts";
+import { parseProduct, parseStoreLink } from "./psstore.ts";
 
 const fixture = (name: string) => readFileSync(new URL(`fixtures/${name}.html`, import.meta.url), "utf8");
 
@@ -60,4 +60,18 @@ test("throws on a price that is not whole cents", () => {
 test("throws on an end time that is not a timestamp", () => {
   const badEnd = fixture("discounted").replaceAll('"endTime":"1797926340000"', '"endTime":"soon"');
   assert.throws(() => parseProduct(badEnd, DELUXE), /endTime/);
+});
+
+test("parseStoreLink reads the product id from a PS Store product link", () => {
+  assert.equal(parseStoreLink(`https://store.playstation.com/en-us/product/${DELUXE}`), DELUXE);
+  assert.equal(parseStoreLink(` https://store.playstation.com/es-ar/product/${DELUXE}/?smcid=share `), DELUXE);
+});
+
+test("parseStoreLink asks for a specific edition when given a concept link", () => {
+  assert.throws(() => parseStoreLink("https://store.playstation.com/en-us/concept/10002456"), /edition/);
+});
+
+test("parseStoreLink rejects anything that is not a PS Store product link", () => {
+  const links = ["", "spider-man", `https://store.playstation.com.evil.example/en-us/product/${DELUXE}`, "https://store.playstation.com/en-us/product/not-an-id"];
+  for (const link of links) assert.throws(() => parseStoreLink(link), /product link/, link);
 });

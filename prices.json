@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:32:05.009Z",
+  "updatedAt": "2026-12-07T23:32:56.571Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -160,6 +160,16 @@
       "psPlus": false,
       "endTime": 1797321540000,
       "notified": "1499:1797321540000"
+    },
+    "JP0177-PPSA08804_00-SONICRACINGCW000": {
+      "name": "Sonic Racing: CrossWorlds PS4 & PS5",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202512/0503/b5b7891f03868a059f2753a843548f3bffdb4d340749c651.png",
+      "base": 3999,
+      "price": 3999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
     }
   }
 }

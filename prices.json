@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:30:48.763Z",
+  "updatedAt": "2026-12-07T23:31:26.950Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -136,6 +136,16 @@
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202501/2217/e5833a53529ff9879e87689f1e8b04d45ba7e6c97fa791e2.png",
       "base": 4519,
       "price": 4519,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
+    },
+    "UP6312-PPSA23943_00-FLIGHTSIM2024STA": {
+      "name": "Microsoft Flight Simulator 2024- Standard Edition",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202509/1814/8ed0a9e5f23ed173881e2e21e259eac99a2457994f059b6c.png",
+      "base": 6999,
+      "price": 6999,
       "currency": "USD",
       "psPlus": false,
       "endTime": null,

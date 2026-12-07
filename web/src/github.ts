@@ -61,6 +61,23 @@ export async function saveWatchlist(token: string, current: Watchlist, change: (
   return { entries, sha: content.sha };
 }
 
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Reloads prices.json until the game has a price. False when it has none after all tries. */
+export async function waitForPrice(token: string, id: string, onPrices: (prices: Prices) => void, { tries = 18, every = 10_000 } = {}): Promise<boolean> {
+  for (let i = 0; i < tries; i++) {
+    await sleep(every);
+    try {
+      const latest = await loadPrices(token);
+      onPrices(latest);
+      if (latest.games[id]) return true;
+    } catch {
+      // The game is already saved, so a failed read is not a failed add. Keep trying; if every read fails, the caller reports the timeout.
+    }
+  }
+  return false;
+}
+
 /** Starts check.yml now instead of waiting for its next scheduled run. */
 export async function runCheck(token: string): Promise<void> {
   const res = await call("/actions/workflows/check.yml/dispatches", token, { method: "POST", body: JSON.stringify({ ref: "main" }) });

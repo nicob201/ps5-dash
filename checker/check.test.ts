@@ -20,19 +20,21 @@ const pages: Record<string, string> = { [DELUXE]: page("discounted"), [BASE]: pa
 
 async function run(ids: string[], previous: Prices, { failSend = false } = {}) {
   const sent: string[] = [];
+  const previews: string[] = [];
   const result = await checkAll(ids, previous, {
     fetchPage: async (id) => {
       const html = pages[id];
       if (!html) throw new Error("HTTP 404");
       return html;
     },
-    send: async (text) => {
+    send: async (text, previewUrl) => {
       if (failSend) throw new Error("Telegram down");
       sent.push(text);
+      previews.push(previewUrl);
     },
     now: NOW,
   });
-  return { ...result, sent };
+  return { ...result, sent, previews };
 }
 
 test("readWatchlist keeps each valid product id once", () => {
@@ -80,6 +82,11 @@ test("notifies again when the offer changes", async () => {
   const older = before.prices.games[DELUXE]!;
   const previous: Prices = { ...before.prices, games: { [DELUXE]: { ...older, notified: "4999:1797926340000" } } };
   assert.deepEqual((await run([DELUXE], previous)).sent, [DELUXE_MESSAGE]);
+});
+
+test("the link preview shows the game's store page, not the web app", async () => {
+  const { previews } = await run([DELUXE], EMPTY);
+  assert.deepEqual(previews, [`https://store.playstation.com/en-us/product/${DELUXE}`]);
 });
 
 test("does not notify full price and clears an ended offer", async () => {

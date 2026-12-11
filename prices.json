@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T23:51:02.682Z",
+  "updatedAt": "2026-12-11T09:14:42.021Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -75,11 +75,11 @@
       "name": "PRAGMATA",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202511/2605/3d57b6ae9b22a4982f0272ef1c716ebbfee59b7ea1fe60af.png",
       "base": 5999,
-      "price": 5999,
+      "price": 3959,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "endTime": 1799481540000,
+      "notified": "3959:1799481540000"
     },
     "UP1001-PPSA28420_00-NBA2K26000000000": {
       "name": "NBA 2K26 for PS5®",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T15:25:51.526Z",
+  "updatedAt": "2026-12-18T12:43:38.873Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -95,11 +95,11 @@
       "name": "Halo: Campaign Evolved",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202510/1321/a0d52445fcb5d96d66a361b6759d1b8b959c4644cea70714.png",
       "base": 4999,
-      "price": 4999,
+      "price": 2999,
       "currency": "USD",
-      "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "psPlus": true,
+      "endTime": 1797839940000,
+      "notified": "2999:1797839940000"
     },
     "UP3535-PPSA19384_00-0451087894151595": {
       "name": "Metro Awakening Deluxe Edition",
@@ -145,11 +145,11 @@
       "name": "Microsoft Flight Simulator 2024- Standard Edition",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202509/1814/8ed0a9e5f23ed173881e2e21e259eac99a2457994f059b6c.png",
       "base": 6999,
-      "price": 6999,
+      "price": 5599,
       "currency": "USD",
-      "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "psPlus": true,
+      "endTime": 1797839940000,
+      "notified": "5599:1797839940000"
     },
     "UP0700-PPSA18189_00-PACMANWORLD2RPAC": {
       "name": "PAC-MAN WORLD 2 Re-PAC PS4 & PS5",
@@ -185,11 +185,11 @@
       "name": "Assassin’s Creed Shadows",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202412/2018/6d3fddf363563ef352c729c8f5077056ab342fd0a9daae9b.png",
       "base": 6999,
-      "price": 6999,
+      "price": 2799,
       "currency": "USD",
-      "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "psPlus": true,
+      "endTime": 1797839940000,
+      "notified": "2799:1797839940000"
     },
     "EP4295-PPSA14455_00-EOAPS500000000EU": {
       "name": "Empire of the Ants",
@@ -205,11 +205,11 @@
       "name": "Forza Horizon 5 Standard Edition",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202501/2717/42b3ee6b1b2094212231b0b0a82824f687fc5c4dc9bde31c.png",
       "base": 5999,
-      "price": 5999,
+      "price": 2399,
       "currency": "USD",
-      "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "psPlus": true,
+      "endTime": 1797839940000,
+      "notified": "2399:1797839940000"
     },
     "UP9000-PPSA01411_00-MARVELSSMMORALES": {
       "name": "Marvel's Spider-Man: Miles Morales PS4 & PS5",
@@ -265,11 +265,11 @@
       "name": "ELDEN RING PS4 & PS5",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202110/2000/phvVT0qZfcRms5qDAk0SI3CM.png",
       "base": 5999,
-      "price": 5999,
+      "price": 3899,
       "currency": "USD",
-      "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "psPlus": true,
+      "endTime": 1797839940000,
+      "notified": "3899:1797839940000"
     },
     "UP4133-PPSA09845_00-ROADBUILDERGAME0": {
       "name": "RoadCraft",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T12:43:38.873Z",
+  "updatedAt": "2026-12-21T15:17:35.928Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -15,11 +15,11 @@
       "name": "Cities: Skylines - Remastered",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202212/2115/l09n20gk0yPS1tkuovvbSu6T.png",
       "base": 3999,
-      "price": 3999,
+      "price": 1199,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "endTime": 1799481540000,
+      "notified": "1199:1799481540000"
     },
     "UP9000-PPSA19249_00-LAUFEY0000000000": {
       "name": "God of War Laufey™",
@@ -35,41 +35,41 @@
       "name": "Ghost of Yōtei™ Complete Edition",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202607/2723/890df32c227f619c5bd80e9f34ba2be53d0fea4b1615adee.png",
       "base": 6999,
-      "price": 6999,
+      "price": 4969,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "endTime": 1799481540000,
+      "notified": "4969:1799481540000"
     },
     "UP4162-PPSA25286_00-0527386153670087": {
       "name": "Crimson Desert Enhanced Deluxe Edition",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202608/2008/e0ff8f938e62f95d86d4e991cf0340a1d85b07d2bed848b1.png",
       "base": 7999,
-      "price": 7999,
+      "price": 6399,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "endTime": 1799481540000,
+      "notified": "6399:1799481540000"
     },
     "UP4162-PPSA25286_00-0653729629077452": {
       "name": "Crimson Desert Enhanced",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202608/2006/e8f306c89efa555a13e4d3910dafda994a14b2355f342802.png",
       "base": 6999,
-      "price": 6999,
+      "price": 5599,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "endTime": 1799481540000,
+      "notified": "5599:1799481540000"
     },
     "UP7131-PPSA20422_00-ANOTHERCRABS4US5": {
       "name": "Another Crab’s Treasure",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202401/0301/30aac0dabbd3e8a390d7b5a75bc558e7f593e09765034080.png",
       "base": 2999,
-      "price": 2999,
+      "price": 1199,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "endTime": 1799481540000,
+      "notified": "1199:1799481540000"
     },
     "UP0102-PPSA02530_00-PRAGMATA00000000": {
       "name": "PRAGMATA",
@@ -97,9 +97,9 @@
       "base": 4999,
       "price": 2999,
       "currency": "USD",
-      "psPlus": true,
-      "endTime": 1797839940000,
-      "notified": "2999:1797839940000"
+      "psPlus": false,
+      "endTime": 1799481540000,
+      "notified": "2999:1799481540000"
     },
     "UP3535-PPSA19384_00-0451087894151595": {
       "name": "Metro Awakening Deluxe Edition",
@@ -114,12 +114,12 @@
     "UP9000-CUSA07408_00-GODOFWARDDE00000": {
       "name": "God of War Digital Deluxe Edition",
       "image": "https://image.api.playstation.com/cdn/UP9000/CUSA07408_00/9ba4tsh7Dmtm0JwezRFbvNJ9HAYV0NG4.png",
-      "base": 2699,
-      "price": 2699,
+      "base": 2999,
+      "price": 1499,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "endTime": 1799481540000,
+      "notified": "1499:1799481540000"
     },
     "UP9000-CUSA07408_00-00000000GODOFWAR": {
       "name": "God of War",
@@ -134,12 +134,12 @@
     "EP7579-PPSA17599_00-EXP33000000PS5EU": {
       "name": "Clair Obscur: Expedition 33",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202501/2217/e5833a53529ff9879e87689f1e8b04d45ba7e6c97fa791e2.png",
-      "base": 4519,
-      "price": 4519,
+      "base": 4999,
+      "price": 3499,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "endTime": 1799481540000,
+      "notified": "3499:1799481540000"
     },
     "UP6312-PPSA23943_00-FLIGHTSIM2024STA": {
       "name": "Microsoft Flight Simulator 2024- Standard Edition",
@@ -147,9 +147,9 @@
       "base": 6999,
       "price": 5599,
       "currency": "USD",
-      "psPlus": true,
-      "endTime": 1797839940000,
-      "notified": "5599:1797839940000"
+      "psPlus": false,
+      "endTime": 1799481540000,
+      "notified": "5599:1799481540000"
     },
     "UP0700-PPSA18189_00-PACMANWORLD2RPAC": {
       "name": "PAC-MAN WORLD 2 Re-PAC PS4 & PS5",
@@ -165,11 +165,11 @@
       "name": "Sonic Racing: CrossWorlds PS4 & PS5",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202512/0503/b5b7891f03868a059f2753a843548f3bffdb4d340749c651.png",
       "base": 3999,
-      "price": 3999,
+      "price": 1999,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "endTime": 1799481540000,
+      "notified": "1999:1799481540000"
     },
     "UP0700-CUSA03388_00-DARKSOULS3000000": {
       "name": "DARK SOULS™ III",
@@ -187,19 +187,19 @@
       "base": 6999,
       "price": 2799,
       "currency": "USD",
-      "psPlus": true,
-      "endTime": 1797839940000,
-      "notified": "2799:1797839940000"
+      "psPlus": false,
+      "endTime": 1799481540000,
+      "notified": "2799:1799481540000"
     },
     "EP4295-PPSA14455_00-EOAPS500000000EU": {
       "name": "Empire of the Ants",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202410/3011/3fa54aeff5be80830260f688d3b58bef16aff72c93dd2cfd.png",
       "base": 3999,
-      "price": 3999,
+      "price": 999,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "endTime": 1799481540000,
+      "notified": "999:1799481540000"
     },
     "UP6312-PPSA22327_00-0629872585919347": {
       "name": "Forza Horizon 5 Standard Edition",
@@ -207,9 +207,9 @@
       "base": 5999,
       "price": 2399,
       "currency": "USD",
-      "psPlus": true,
-      "endTime": 1797839940000,
-      "notified": "2399:1797839940000"
+      "psPlus": false,
+      "endTime": 1799481540000,
+      "notified": "2399:1799481540000"
     },
     "UP9000-PPSA01411_00-MARVELSSMMORALES": {
       "name": "Marvel's Spider-Man: Miles Morales PS4 & PS5",
@@ -235,10 +235,10 @@
       "name": "Metro Awakening",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202509/1611/9bf897e6f6919114415523ed1adbcd354e38f94af715ba31.png",
       "base": 2999,
-      "price": 2999,
+      "price": 899,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
+      "endTime": 1799481540000,
       "notified": null
     },
     "UP9000-PPSA10662_00-THELASTOFUSPART2": {
@@ -255,11 +255,11 @@
       "name": "Cyberpunk 2077",
       "image": "https://image.api.playstation.com/vulcan/ap/rnd/202111/3013/cKZ4tKNFj9C00giTzYtH8PF1.png",
       "base": 4999,
-      "price": 4999,
+      "price": 1999,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "endTime": 1799481540000,
+      "notified": "1999:1799481540000"
     },
     "UP0700-PPSA04610_00-ELDENRING0000000": {
       "name": "ELDEN RING PS4 & PS5",
@@ -267,9 +267,9 @@
       "base": 5999,
       "price": 3899,
       "currency": "USD",
-      "psPlus": true,
-      "endTime": 1797839940000,
-      "notified": "3899:1797839940000"
+      "psPlus": false,
+      "endTime": 1799481540000,
+      "notified": "3899:1799481540000"
     },
     "UP4133-PPSA09845_00-ROADBUILDERGAME0": {
       "name": "RoadCraft",
@@ -284,12 +284,12 @@
     "UP9000-PPSA01289_00-SACKBOYADVENTURE": {
       "name": "Sackboy: A Big Adventure PS4 & PS5",
       "image": "https://image.api.playstation.com/vulcan/img/rnd/202010/1614/TJiBEQMJ9qa93lWBu4sKScY9.png",
-      "base": 5409,
-      "price": 5409,
+      "base": 5999,
+      "price": 2519,
       "currency": "USD",
       "psPlus": false,
-      "endTime": null,
-      "notified": null
+      "endTime": 1799481540000,
+      "notified": "2519:1799481540000"
     },
     "UP9000-PPSA01289_00-DIGITALDELUXE001": {
       "name": "Sackboy: A Big Adventure Digital Deluxe Edition PS4 & PS5",

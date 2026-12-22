@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T20:53:37.526Z",
+  "updatedAt": "2026-12-22T21:05:16.542Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -299,7 +299,7 @@
       "currency": "USD",
       "psPlus": false,
       "endTime": 1799481540000,
-      "notified": null
+      "notified": "999:1799481540000"
     }
   }
 }

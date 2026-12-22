@@ -299,7 +299,7 @@
       "currency": "USD",
       "psPlus": false,
       "endTime": 1799481540000,
-      "notified": "999:1799481540000"
+      "notified": null
     }
   }
 }

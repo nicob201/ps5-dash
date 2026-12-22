@@ -61,7 +61,7 @@ ps5-dash/
 **Phase 1: setup (manual).**
 1. `git init`, a public `ps5-dash` repo on GitHub, and a `data` branch with an empty `watchlist.json`.
 2. Telegram: create the bot with @BotFather (it gives the token), send it `/start`, and get the `chat_id` via `getUpdates`.
-3. Add repo secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+3. Add the secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` to a `telegram` environment limited to `main`, and protect `main` (pull requests only, no admin bypass). The web app's token can push code and start workflows, so repo-wide secrets would be within its reach.
 4. Create a fine-grained token with access to `ps5-dash` only and two permissions: Contents: read/write and Actions: read/write (for `workflow_dispatch`).
 
 **Phase 2: checker, test-first.**

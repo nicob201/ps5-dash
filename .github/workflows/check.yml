@@ -14,6 +14,11 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    # The Telegram secrets live in this environment, which only `main` may use: the web app's token can push
+    # other branches and run this workflow from them, and they must not reach the secrets.
+    environment:
+      name: telegram
+      deployment: false # not a deploy: keep the repo's deployment list for the web app
     steps:
       - uses: actions/checkout@v7
         with:

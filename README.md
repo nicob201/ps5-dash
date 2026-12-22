@@ -35,11 +35,12 @@ TypeScript throughout. The web app is React and Vite; the checker has no depende
 1. **Fork** this repo. In your fork, enable Actions in the **Actions** tab, including the scheduled `check` workflow, and set **Settings → Pages → Source** to **GitHub Actions**.
 2. **Point the code at your fork.** Replace `nicob201` (and `ps5-dash`, if you renamed the repo) in `checker/check.ts`, `checker/check.test.ts`, `vite.config.ts`, `web/src/App.tsx` and `web/src/github.ts`. Push to `main`, which deploys the web app.
 3. **Create a Telegram bot** with [@BotFather](https://t.me/BotFather) and send it `/start`. Your chat id is in `https://api.telegram.org/bot<token>/getUpdates`.
-4. **Add the secrets:**
+4. **Add the secrets** to an environment that only `main` can use. In **Settings → Environments**, create `telegram` and limit its deployment branches to `main`, then:
    ```sh
-   gh secret set TELEGRAM_BOT_TOKEN
-   gh secret set TELEGRAM_CHAT_ID
+   gh secret set TELEGRAM_BOT_TOKEN --env telegram
+   gh secret set TELEGRAM_CHAT_ID --env telegram
    ```
+   Also protect `main` so it only takes pull requests, with no bypass for admins. The token in your browser can push code, and this keeps it away from the secrets.
 5. **Create the `data` branch**, which holds only the data:
    ```sh
    git switch --orphan data

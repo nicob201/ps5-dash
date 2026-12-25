@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T21:05:16.542Z",
+  "updatedAt": "2026-12-25T19:36:13.704Z",
   "games": {
     "EP1004-PPSA01547_00-GTAVISTANDARD001": {
       "name": "Grand Theft Auto VI",
@@ -300,6 +300,16 @@
       "psPlus": false,
       "endTime": 1799481540000,
       "notified": "999:1799481540000"
+    },
+    "UP2282-PPSA25907_00-0800523305631713": {
+      "name": "Hela: of Mice & Magic",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202609/0909/0310329028455a9a9c53905b78f86f5e61bf8bdb934b345c.png",
+      "base": 2999,
+      "price": 2999,
+      "currency": "USD",
+      "psPlus": false,
+      "endTime": null,
+      "notified": null
     }
   }
 }
